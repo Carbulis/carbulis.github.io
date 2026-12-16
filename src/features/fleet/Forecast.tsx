@@ -6,6 +6,8 @@ import { useStations } from '../../hooks/useStations'
 import { useAsync } from '../../hooks/useAsync'
 import { useLocalState } from '../../hooks/useLocalState'
 import { fetchUpdateSeries, SERIES_CAVEAT } from '../../services/fuel/history'
+import { apiEnabled } from '../../services/datacarbu/client'
+import { fetchApiForecast } from '../../services/datacarbu/series'
 import { forecast7, MIN_N_PER_DAY, MIN_POINTS } from '../../services/forecasts/forecast'
 import { nationalStats } from '../../utils/ranking'
 import { fmtCents, fmtDate, fmtPrice, fmtPriceShort } from '../../utils/format'
@@ -18,7 +20,9 @@ export default function Forecast() {
   const { snapshot } = useStations()
   const [fuel, setFuel] = useLocalState<FuelKey>('carbulis.fc.fuel', 'gazole')
   const series = useAsync(() => fetchUpdateSeries(fuel, 30), [fuel])
-  const fc = useMemo(() => (series.data ? forecast7(series.data) : null), [series.data])
+  // Prévision du jour calculée par l'API DATACarbu si elle est configurée ; sinon (ou en cas d'échec) calcul local.
+  const apiFc = useAsync(() => (apiEnabled ? fetchApiForecast(fuel).catch(() => null) : Promise.resolve(null)), [fuel])
+  const fc = useMemo(() => (apiFc.data ?? (series.data ? forecast7(series.data) : null)), [apiFc.data, series.data])
   const now = useMemo(() => (snapshot ? nationalStats(snapshot.stations, fuel) : null), [snapshot, fuel])
   const hist = (series.data ?? []).filter((p) => p.n >= MIN_N_PER_DAY).slice(-14)
   const last = hist.at(-1)

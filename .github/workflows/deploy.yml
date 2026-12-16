@@ -20,6 +20,10 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          # Facultatif. Variables (pas secrets) : ces valeurs sont publiques une fois le site compilé.
+          VITE_DATACARBU_API_URL: ${{ vars.DATACARBU_API_URL }}
+          VITE_DATACARBU_API_KEY: ${{ vars.DATACARBU_API_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:
