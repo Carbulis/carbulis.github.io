@@ -25,8 +25,8 @@ Reprises de la répartition du dépôt Carbulis/carbulis (docs/repartition-des-t
 
 ## Plateforme (apps/web), partie Manelle
 
-- [ ] Carte des stations avec le prix de chaque carburant et sa date de mise à jour.
-- [ ] Station la moins chère dans un rayon donné, avec ruptures et horaires.
-- [ ] Historique des prix et prévision à 7 jours.
-- [ ] Simulateur d'économies pour une flotte de N véhicules.
+- [x] Carte des stations avec le prix de chaque carburant et sa date de mise à jour.
+- [x] Station la moins chère dans un rayon donné, avec ruptures et horaires.
+- [x] Historique des prix et prévision à 7 jours.
+- [x] Simulateur d'économies pour une flotte de N véhicules.
 - [ ] Reprise du prototype de carbulis.github.io et branchement sur l'API.
