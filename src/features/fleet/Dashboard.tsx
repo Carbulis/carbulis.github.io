@@ -12,7 +12,7 @@ import { fetchUpdateSeries } from '../../services/fuel/history'
 import { forecast7 } from '../../services/forecasts/forecast'
 import { fmtEur, fmtNum, fmtPrice, fmtPriceShort, fmtCents, fmtDateTime } from '../../utils/format'
 import { Badge, Field, Input, Notice, PageTitle, Panel, ResponsiveTable, Select, Stat } from '../../components/ui/ui'
-import { AXIS, ChartFrame } from '../../components/ui/ChartFrame'
+import { AXIS, ChartFrame, TOOLTIP } from '../../components/ui/ChartFrame'
 import { regionCentroid } from '../../utils/regions'
 
 export default function Dashboard() {
@@ -73,7 +73,7 @@ export default function Dashboard() {
             <div className="space-y-3">
               <Notice tone={timing.tone}>{timing.text}</Notice>
               {fc?.ok && <p className="flex items-center gap-2 text-sm">{fc.trend === 'up' ? <ArrowUpRight className="size-5 text-warn" aria-hidden /> : fc.trend === 'down' ? <ArrowDownRight className="size-5 text-gain" aria-hidden /> : <ArrowRight className="size-5" aria-hidden />}Évolution prévue sur 7 jours : <b className="num">{fmtCents(fc.points[6].value - (series.data?.at(-1)?.value ?? 0))}</b></p>}
-              <Link to="/flotte/previsions" className="inline-flex min-h-11 items-center gap-2 font-bold text-brand"><CalendarClock className="size-4" aria-hidden />Voir la prévision détaillée</Link>
+              <Link to="/flotte/previsions" className="inline-flex min-h-12 items-center gap-2 font-bold text-brand"><CalendarClock className="size-4" aria-hidden />Voir la prévision détaillée</Link>
             </div>)}
         </Panel>
       </div>
@@ -86,21 +86,21 @@ export default function Dashboard() {
           footnote={`Prix en vigueur d'après le flux instantané. Récupéré le ${fmtDateTime(snapshot?.fetchedAt)}.`}>
           <ResponsiveContainer>
             <BarChart data={regions} layout="vertical" margin={{ left: 0, right: 48 }}>
-              <CartesianGrid horizontal={false} stroke="#e1ded3" />
+              <CartesianGrid horizontal={false} stroke="#2a3530" />
               <XAxis type="number" domain={['dataMin - 0.03', 'dataMax + 0.02']} tickFormatter={(v: number) => v.toFixed(2)} tick={AXIS} />
               <YAxis type="category" dataKey="region" width={130} tick={AXIS} interval={0} />
-              <Tooltip formatter={(v) => [fmtPrice(Number(v)), 'Prix moyen']} />
-              {nat && <ReferenceLine x={nat.avg} stroke="#1d2422" strokeDasharray="4 3" />}
+              <Tooltip {...TOOLTIP} formatter={(v) => [fmtPrice(Number(v)), 'Prix moyen']} />
+              {nat && <ReferenceLine x={nat.avg} stroke="#f4f7f5" strokeDasharray="4 3" />}
               <Bar dataKey="avg" radius={[0, 4, 4, 0]}>
-                {regions.map((r) => <Cell key={r.region} fill={r.region === fleet.region ? '#0b5a3c' : r.gapToNational > 0.01 ? '#a84a00' : '#123b3f'} />)}
-                <LabelList dataKey="avg" position="right" formatter={(v) => fmtPriceShort(Number(v))} style={{ fontSize: 11, fill: '#1d2422', fontWeight: 700 }} />
+                {regions.map((r) => <Cell key={r.region} fill={r.region === fleet.region ? '#35e08a' : r.gapToNational > 0.01 ? '#f5b83d' : '#a9b5af'} />)}
+                <LabelList dataKey="avg" position="right" formatter={(v) => fmtPriceShort(Number(v))} style={{ fontSize: 11, fill: '#f4f7f5', fontWeight: 700 }} />
               </Bar>
             </BarChart>
           </ResponsiveContainer>
         </ChartFrame>
 
         <div className="space-y-4">
-          <Panel title={`Où faire le plein en ${fleet.region}`} source="official" actions={<Link to="/carte" className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-brand"><MapPin className="size-4" aria-hidden />Ouvrir la carte</Link>}>
+          <Panel title={`Où faire le plein en ${fleet.region}`} source="official" actions={<Link to="/carte" className="inline-flex min-h-12 items-center gap-1 text-sm font-bold text-brand"><MapPin className="size-4" aria-hidden />Ouvrir la carte</Link>}>
             {regionRef && <p className="mb-2 text-sm">Moyenne régionale <b className="num">{fmtPrice(regionRef.avg)}</b> ({fmtCents(regionRef.gapToNational)} vs national).</p>}
             {cheapest.length ? <ResponsiveTable caption={`Cinq stations ${fuelLabel(fleet.fuel)} les moins chères en ${fleet.region}`} rowKey={(r) => r.station.id}
               rows={cheapest} columns={[

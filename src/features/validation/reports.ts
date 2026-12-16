@@ -14,7 +14,7 @@ export interface Report {
   summary: string; anomalies: string[]; recommendations: string[]; agentComment: string
   history: { at: string; by: string; action: string }[]
 }
-const KEY = 'routalis.reports.v1'
+const KEY = 'carbulis.reports.v1'
 const wk = (d = new Date()) => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return `${t.getUTCFullYear()}-S${String(Math.ceil(((+t - +y) / 86400000 + 1) / 7)).padStart(2, '0')}` }
 export const currentWeek = () => wk()
 
@@ -29,7 +29,7 @@ export function loadReports(): Report[] {
   try { const s = localStorage.getItem(KEY); if (s) return JSON.parse(s) } catch { /* ignore */ }
   localStorage.setItem(KEY, JSON.stringify(SEED)); return SEED
 }
-export function saveReports(r: Report[]) { localStorage.setItem(KEY, JSON.stringify(r)); window.dispatchEvent(new Event('routalis:reports')) }
+export function saveReports(r: Report[]) { localStorage.setItem(KEY, JSON.stringify(r)); window.dispatchEvent(new Event('carbulis:reports')) }
 
 export function buildReport(c: DemoClient, stations: Station[], fc: ForecastResult | null, by: string): Report {
   const nat = nationalStats(stations, c.fuel)

@@ -1,7 +1,7 @@
 /**
  * Stockage local (navigateur) des propositions d'agents et de l'historique des décisions.
  * Production : persister côté serveur avec journal d'audit immuable.
- * Règle métier : une proposition ne quitte JAMAIS Routalis sans décision humaine ; même après validation,
+ * Règle métier : une proposition ne quitte JAMAIS Carbulis sans décision humaine ; même après validation,
  * cette démo n'envoie rien (aucun connecteur externe).
  */
 export type ProposalStatus = 'pending' | 'validated' | 'refused' | 'modified'
@@ -19,7 +19,7 @@ export interface Decision {
 export const STATUS_LABEL: Record<ProposalStatus, string> = { pending: 'En attente', validated: 'Validée', refused: 'Refusée', modified: 'Modifiée' }
 export const PRIORITY_LABEL: Record<Priority, string> = { high: 'Haute', medium: 'Moyenne', low: 'Basse' }
 
-const KP = 'routalis.proposals.v1', KD = 'routalis.decisions.v1'
+const KP = 'carbulis.proposals.v1', KD = 'carbulis.decisions.v1'
 const iso = (daysAgo: number) => new Date(Date.now() - daysAgo * 86400000).toISOString()
 
 const SEED: Proposal[] = [
@@ -38,7 +38,7 @@ const SEED: Proposal[] = [
   { id: 'p-1004', type: 'Rapport hebdomadaire', clientId: 'c5', createdAt: iso(1.5), priority: 'low', status: 'pending', origin: 'demo', savingMonthly: 420,
     description: "Envoi du rapport hebdomadaire avec recommandation de remplissage en début de semaine.",
     justification: "Tendance baissière sur les relevés des 7 derniers jours ; économie potentielle non garantie.",
-    dataUsed: ['Flux quotidien officiel (relevés par date)', 'Prévision Routalis 7 jours'] },
+    dataUsed: ['Flux quotidien officiel (relevés par date)', 'Prévision Carbulis 7 jours'] },
   { id: 'p-1005', type: 'Alerte rupture', clientId: 'c3', createdAt: iso(2), priority: 'medium', status: 'pending', origin: 'demo', savingMonthly: null,
     description: "Prévenir la collectivité des ruptures de SP95-E10 signalées autour de ses points de ravitaillement.",
     justification: "Ruptures temporaires déclarées dans le flux officiel pour plusieurs stations de la région.",
@@ -58,7 +58,7 @@ export function loadDecisions(): Decision[] {
 }
 function save(p: Proposal[], d: Decision[]) {
   localStorage.setItem(KP, JSON.stringify(p)); localStorage.setItem(KD, JSON.stringify(d))
-  window.dispatchEvent(new Event('routalis:proposals'))
+  window.dispatchEvent(new Event('carbulis:proposals'))
 }
 
 export function decide(id: string, action: ProposalStatus, by: string, note?: string, patch?: Partial<Proposal>) {

@@ -8,16 +8,16 @@ import { fetchUpdateSeries, SERIES_CAVEAT } from '../../services/fuel/history'
 import { readLocalSnapshots } from '../../services/fuel/stations'
 import { fmtCents, fmtDate, fmtPrice, fmtPriceShort } from '../../utils/format'
 import { Badge, Field, Notice, PageTitle, Panel, Select, Stat } from '../../components/ui/ui'
-import { AXIS, ChartFrame } from '../../components/ui/ChartFrame'
+import { AXIS, ChartFrame, TOOLTIP } from '../../components/ui/ChartFrame'
 import { MIN_N_PER_DAY } from '../../services/forecasts/forecast'
 
-const COLORS = ['#123b3f', '#a84a00', '#0b5a3c']
+const COLORS = ['#f4f7f5', '#f5b83d', '#35e08a']
 const avg = (v: number[]) => (v.length ? v.reduce((a, b) => a + b, 0) / v.length : null)
 
 export default function History() {
   const { snapshot } = useStations()
-  const [fuel, setFuel] = useLocalState<FuelKey>('routalis.hist.fuel', 'gazole')
-  const [days, setDays] = useLocalState('routalis.hist.days', 14)
+  const [fuel, setFuel] = useLocalState<FuelKey>('carbulis.hist.fuel', 'gazole')
+  const [days, setDays] = useLocalState('carbulis.hist.days', 14)
   const [regs, setRegs] = useState<string[]>([])
   const regionNames = useMemo(() => [...new Set((snapshot?.stations ?? []).map((s) => s.region))].sort(), [snapshot])
 
@@ -54,7 +54,7 @@ export default function History() {
           <Field label="Carburant">{(id) => <Select id={id} value={fuel} onChange={(e) => setFuel(e.target.value as FuelKey)}>{FUELS.map((f) => <option key={f.key} value={f.key}>{f.label}</option>)}</Select>}</Field>
           <Field label="Période" hint="La période précédente de même durée sert à la comparaison.">{(id) => <Select id={id} value={days} onChange={(e) => setDays(Number(e.target.value))}><option value={7}>7 derniers jours</option><option value={14}>14 derniers jours</option><option value={21}>21 derniers jours</option><option value={30}>30 derniers jours</option></Select>}</Field>
           <Field label="Comparer des régions (jusqu'à 3)" hint="Ctrl/Cmd + clic pour en choisir plusieurs.">{(id) => (
-            <select id={id} multiple size={4} value={regs} onChange={(e) => setRegs([...e.target.selectedOptions].map((o) => o.value).slice(0, 3))} className="w-full rounded-lg border border-line bg-white p-1 text-sm">
+            <select id={id} multiple size={4} value={regs} onChange={(e) => setRegs([...e.target.selectedOptions].map((o) => o.value).slice(0, 3))} className="w-full rounded-lg border border-line bg-card p-1 text-sm">
               {regionNames.filter((r) => r !== 'Non renseignée').map((r) => <option key={r}>{r}</option>)}</select>)}</Field>
         </div>
       </Panel>
@@ -71,11 +71,11 @@ export default function History() {
             footnote="n = nombre de relevés du jour : plus il est élevé, plus le point est représentatif.">
             <ResponsiveContainer>
               <LineChart data={cur} margin={{ left: 0, right: 12, top: 8 }}>
-                <CartesianGrid stroke="#e1ded3" vertical={false} />
+                <CartesianGrid stroke="#2a3530" vertical={false} />
                 <XAxis dataKey="date" tickFormatter={fmtDate} tick={AXIS} minTickGap={24} />
                 <YAxis domain={['auto', 'auto']} tickFormatter={(v: number) => v.toFixed(2)} tick={AXIS} width={44} />
-                <Tooltip labelFormatter={(d) => fmtDate(String(d))} formatter={(v, _n, p) => [`${fmtPrice(Number(v))} (n = ${p.payload.n})`, 'Prix moyen']} />
-                <Line type="monotone" dataKey="value" stroke="#123b3f" strokeWidth={3} dot={{ r: 3 }} name="Prix moyen" />
+                <Tooltip {...TOOLTIP} labelFormatter={(d) => fmtDate(String(d))} formatter={(v, _n, p) => [`${fmtPrice(Number(v))} (n = ${p.payload.n})`, 'Prix moyen']} />
+                <Line type="monotone" dataKey="value" stroke="#f4f7f5" strokeWidth={3} dot={{ r: 3 }} name="Prix moyen" />
               </LineChart>
             </ResponsiveContainer>
           </ChartFrame>
@@ -97,17 +97,17 @@ export default function History() {
           table={{ headers: ['Date', ...regs], rows: regionChart.map((r) => [fmtDate(String(r.date)), ...regs.map((g) => (r[g] != null ? fmtPriceShort(Number(r[g])) : '—'))]) }}>
           <ResponsiveContainer>
             <LineChart data={regionChart} margin={{ left: 0, right: 12, top: 8 }}>
-              <CartesianGrid stroke="#e1ded3" vertical={false} />
+              <CartesianGrid stroke="#2a3530" vertical={false} />
               <XAxis dataKey="date" tickFormatter={(d) => fmtDate(String(d))} tick={AXIS} minTickGap={24} />
               <YAxis domain={['auto', 'auto']} tickFormatter={(v: number) => v.toFixed(2)} tick={AXIS} width={44} />
-              <Tooltip labelFormatter={(d) => fmtDate(String(d))} formatter={(v) => fmtPrice(Number(v))} />
+              <Tooltip {...TOOLTIP} labelFormatter={(d) => fmtDate(String(d))} formatter={(v) => fmtPrice(Number(v))} />
               <Legend />
               {regs.map((r, i) => <Line key={r} type="monotone" dataKey={r} stroke={COLORS[i]} strokeWidth={3} strokeDasharray={i === 1 ? '6 3' : i === 2 ? '2 3' : undefined} dot={false} connectNulls />)}
             </LineChart>
           </ResponsiveContainer>
         </ChartFrame>)}
 
-      <Panel title="Relevés Routalis sur cet appareil" source="computed">
+      <Panel title="Relevés Carbulis sur cet appareil" source="computed">
         <p className="text-sm text-muted">À chaque actualisation (max. 1/heure), l'application mémorise la moyenne nationale du flux instantané sur cet appareil. {local.length < 2 ? "Pas encore assez de relevés : revenez dans quelques heures." : `${local.length} relevés mémorisés.`}</p>
         {local.length >= 2 && (
           <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">{local.slice(-8).reverse().map((p) => <li key={p.t} className="num flex justify-between border-b border-line/60 py-1"><span>{new Date(p.t).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}</span><b>{fmtPrice(p.avg[fuel]!)}</b></li>)}</ul>)}

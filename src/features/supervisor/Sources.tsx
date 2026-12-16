@@ -10,9 +10,9 @@ export default function Sources() {
     { kind: 'official' as const, name: 'Prix des carburants en France — Flux instantané v2', id: DS_INSTANT, use: 'Carte, comparateur, classements, ruptures, horaires, moyennes régionales. Actualisé toutes les 10 minutes.', live: true },
     { kind: 'official' as const, name: 'Prix des carburants en France — Flux quotidien', id: DS_DAILY, use: 'Historique indicatif (prix moyen par date de relevé) et base de la prévision. Un enregistrement par station et par carburant (pas de série chronologique complète).', live: true },
     { kind: 'official' as const, name: 'Géocodage — Géoplateforme IGN', id: 'data.geopf.fr/geocodage', use: "Recherche d'adresse (API publique, sans clé).", live: true },
-    { kind: 'computed' as const, name: 'Calculs Routalis', id: 'local', use: 'Classements, économies, moyennes, simulateur, détection d’anomalies.', live: true },
+    { kind: 'computed' as const, name: 'Calculs Carbulis', id: 'local', use: 'Classements, économies, moyennes, simulateur, détection d’anomalies.', live: true },
     { kind: 'forecast' as const, name: 'Prévision à 7 jours', id: 'local', use: 'Régression pondérée sur le flux quotidien. Non officielle.', live: true },
-    { kind: 'demo' as const, name: 'Clients, flottes, consommations, propositions d’agents, comptes', id: 'src/data/demo', use: 'Données FICTIVES, à remplacer par l’API client Routalis.', live: false },
+    { kind: 'demo' as const, name: 'Clients, flottes, consommations, propositions d’agents, comptes', id: 'src/data/demo', use: 'Données FICTIVES, à remplacer par l’API client Carbulis.', live: false },
   ]
   return (
     <div className="mx-auto max-w-5xl space-y-4">
@@ -21,7 +21,7 @@ export default function Sources() {
       <Panel title="État de la connexion officielle" source="official">
         <dl className="grid gap-3 text-sm sm:grid-cols-4">
           <div><dt className="text-muted">Statut</dt><dd className="flex items-center gap-1 font-bold">{snapshot && !error ? <><CheckCircle2 className="size-4 text-gain" aria-hidden />Connectée</> : <><XCircle className="size-4 text-danger" aria-hidden />Indisponible</>}</dd></div>
-          <div><dt className="text-muted">Récupéré par Routalis le</dt><dd className="num font-bold">{fmtDateTime(snapshot?.fetchedAt)}</dd></div>
+          <div><dt className="text-muted">Récupéré par Carbulis le</dt><dd className="num font-bold">{fmtDateTime(snapshot?.fetchedAt)}</dd></div>
           <div><dt className="text-muted">Stations exploitables</dt><dd className="num font-bold">{snapshot ? `${fmtNum(snapshot.stations.length)} / ${fmtNum(snapshot.totalRecords)}` : '—'}</dd></div>
           <div><dt className="text-muted">Quota restant (jour)</dt><dd className="num font-bold">{lastRateLimit.remaining != null ? `${fmtNum(lastRateLimit.remaining)} / ${fmtNum(lastRateLimit.limit ?? 0)}` : '—'}</dd></div>
         </dl>

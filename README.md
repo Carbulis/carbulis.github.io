@@ -1,7 +1,7 @@
-# Routalis — pilotage carburant pour flottes professionnelles
+# Carbulis — pilotage carburant pour flottes professionnelles
 
 Application web (React + TypeScript + Vite + Tailwind CSS v4, Leaflet/OpenStreetMap, Recharts, Lucide) construite sur les
-**prix officiels des carburants** du ministère de l'Économie. Trois espaces : conducteur, gestionnaire de flotte, chargé de clientèle Routalis.
+**prix officiels des carburants** du ministère de l'Économie. Trois espaces : conducteur, gestionnaire de flotte, chargé de clientèle Carbulis.
 
 ## Démarrer
 
@@ -13,7 +13,7 @@ npm run build    # production (dist/)
 ```
 
 Comptes de démonstration (publics, **non sécurisés**) : voir l'écran de connexion
-(`conducteur@…`, `flotte@…`, `clientele@routalis.demo`).
+(`conducteur@…`, `flotte@…`, `clientele@carbulis.demo`).
 
 ## Déploiement GitHub Pages
 
@@ -33,7 +33,7 @@ Le workflow `.github/workflows/deploy.yml` teste, construit et publie `dist/` à
 Vérifié : CORS ouvert (`Access-Control-Allow-Origin: *`), quota ≈ 50 000 requêtes/jour/IP (en-têtes `X-RateLimit-*`), aucune clé requise.
 Le jeu instantané ne fournit **ni nom ni enseigne** de station. « Automate 24h/24 » = automate de paiement déclaré, pas station ouverte en continu.
 
-L'application distingue toujours la **date de mise à jour du prix** (source) de l'**heure de récupération** (Routalis). En cas d'échec de l'API : état d'erreur explicite, jamais de données fictives de remplacement.
+L'application distingue toujours la **date de mise à jour du prix** (source) de l'**heure de récupération** (Carbulis). En cas d'échec de l'API : état d'erreur explicite, jamais de données fictives de remplacement.
 
 ## Architecture
 
@@ -57,3 +57,9 @@ src/
 - **Agent** : mode démonstration par règles, aucune IA connectée. Une IA réelle passerait par un backend détenant la clé.
 - **Validation / rapports** : stockés dans `localStorage`. Aucun envoi externe n'existe ; un backend devra journaliser les décisions et exécuter les envois **uniquement après validation humaine**.
 - **Données clients** : fictives.
+
+## Design (charte Carbulis)
+
+Thème sombre issu du moodboard : fond `#0B0F0D`, surfaces `#141A17` / `#1D2521`, texte `#F4F7F5` / `#A9B5AF`, un seul vert d'action `#35E08A`
+(texte noir dessus), ambre `#F5B83D` (prix ancien), corail `#FF7A6B` (indisponible). Police Nunito, texte ≥ 16 px, cibles tactiles ≥ 48 px.
+Les jetons sont définis dans `src/index.css` (`@theme`).

@@ -34,7 +34,7 @@ export default function StationDetail({ station, origin, onClose }: { station: S
           </div>
 
           <div className="flex flex-col gap-2 sm:flex-row">
-            <a className="inline-flex min-h-14 flex-1 items-center justify-center gap-2 rounded-lg bg-brand px-4 font-bold text-white" href={googleNavUrl(s.lat, s.lon)} target="_blank" rel="noreferrer noopener"><Navigation className="size-5" aria-hidden />Itinéraire (Google Maps)<span className="sr-only"> — s'ouvre dans un nouvel onglet</span></a>
+            <a className="inline-flex min-h-14 flex-1 items-center justify-center gap-2 rounded-lg bg-brand px-4 font-bold text-ink" href={googleNavUrl(s.lat, s.lon)} target="_blank" rel="noreferrer noopener"><Navigation className="size-5" aria-hidden />Itinéraire (Google Maps)<span className="sr-only"> — s'ouvre dans un nouvel onglet</span></a>
             <a className="inline-flex min-h-14 items-center justify-center gap-2 rounded-lg border border-line px-4 font-bold" href={navUrl(s.lat, s.lon)} target="_blank" rel="noreferrer noopener"><ExternalLink className="size-4" aria-hidden />OpenStreetMap<span className="sr-only"> — s'ouvre dans un nouvel onglet</span></a>
           </div>
 
@@ -53,7 +53,7 @@ export default function StationDetail({ station, origin, onClose }: { station: S
                   </li>)
               })}
             </ul>
-            {snapshot && <p className="mt-1 text-xs text-muted">Données récupérées par Routalis le {fmtDateTime(snapshot.fetchedAt)} — distinct de la date de mise à jour de chaque prix ci-dessus.</p>}
+            {snapshot && <p className="mt-1 text-xs text-muted">Données récupérées par Carbulis le {fmtDateTime(snapshot.fetchedAt)} — distinct de la date de mise à jour de chaque prix ci-dessus.</p>}
           </div>
 
           <div>

@@ -1,6 +1,6 @@
 /**
  * DONNÉES DE DÉMONSTRATION — entreprises, flottes et consommations FICTIVES.
- * À remplacer par l'API client Routalis (backend). Ne jamais présenter comme des données réelles.
+ * À remplacer par l'API client Carbulis (backend). Ne jamais présenter comme des données réelles.
  */
 import type { FuelKey } from '../../types/fuel'
 

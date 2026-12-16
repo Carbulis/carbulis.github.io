@@ -15,11 +15,11 @@ interface Origin { lat: number; lon: number; label: string }
 
 export default function DriverPage() {
   const { snapshot, loading, error } = useStations()
-  const [fuel, setFuel] = useLocalState<FuelKey>('routalis.fuel', 'gazole')
-  const [radius, setRadius] = useLocalState('routalis.radius', 10)
-  const [access, setAccess] = useLocalState<AccessFilter>('routalis.access', 'all')
-  const [sort, setSort] = useLocalState<SortMode>('routalis.sort', 'price')
-  const [origin, setOrigin] = useLocalState<Origin | null>('routalis.origin', null)
+  const [fuel, setFuel] = useLocalState<FuelKey>('carbulis.fuel', 'gazole')
+  const [radius, setRadius] = useLocalState('carbulis.radius', 10)
+  const [access, setAccess] = useLocalState<AccessFilter>('carbulis.access', 'all')
+  const [sort, setSort] = useLocalState<SortMode>('carbulis.sort', 'price')
+  const [origin, setOrigin] = useLocalState<Origin | null>('carbulis.origin', null)
   const [q, setQ] = useState('')
   const [places, setPlaces] = useState<Place[]>([])
   const [searching, setSearching] = useState(false)
@@ -78,7 +78,7 @@ export default function DriverPage() {
             <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="radiogroup">
               {FUELS.map((f) => (
                 <button key={f.key} role="radio" aria-checked={fuel === f.key} onClick={() => setFuel(f.key)}
-                  className={`min-h-12 shrink-0 rounded-lg border-2 px-4 text-base font-extrabold ${fuel === f.key ? 'border-brand bg-brand text-white' : 'border-line bg-white'}`}>{f.label}</button>))}
+                  className={`min-h-12 shrink-0 rounded-full border-2 px-5 text-base ${fuel === f.key ? 'border-brand bg-brand font-extrabold text-on-brand' : 'border-edge bg-transparent font-semibold'}`}>{f.label}</button>))}
             </div>
           </fieldset>
 
@@ -92,8 +92,8 @@ export default function DriverPage() {
             </form>
             {msg && <p role="alert" className="text-sm font-bold text-danger">{msg}</p>}
             {places.length > 0 && (
-              <ul className="rounded-lg border border-line bg-white" aria-label="Résultats de la recherche d'adresse">
-                {places.map((p) => <li key={p.label}><button className="min-h-11 w-full px-3 text-left text-sm hover:bg-surface" onClick={() => { setOrigin(p); setPlaces([]); setQ('') }}>{p.label}</button></li>)}
+              <ul className="rounded-xl border border-line bg-card" aria-label="Résultats de la recherche d'adresse">
+                {places.map((p) => <li key={p.label}><button className="min-h-12 w-full px-3 text-left text-sm hover:bg-surface" onClick={() => { setOrigin(p); setPlaces([]); setQ('') }}>{p.label}</button></li>)}
               </ul>)}
             {origin && <p className="text-xs text-muted">Position : <b className="text-ink">{origin.label}</b></p>}
           </div>
@@ -137,8 +137,8 @@ export default function DriverPage() {
               <ol className="space-y-2">
                 {ranked.slice(0, 30).map((r, i) => (
                   <li key={r.station.id}>
-                    <button onClick={() => setSelected(r.station.id)} className="flex min-h-16 w-full items-center gap-3 rounded-lg border border-line bg-white p-3 text-left hover:bg-surface">
-                      <span className="num grid size-8 shrink-0 place-items-center rounded-full bg-petrol text-sm font-extrabold text-white">{i + 1}</span>
+                    <button onClick={() => setSelected(r.station.id)} className="flex min-h-16 w-full items-center gap-3 rounded-xl border border-line bg-card p-3 text-left hover:bg-surface">
+                      <span className="num grid size-8 shrink-0 place-items-center rounded-full bg-petrol text-sm font-extrabold text-ink">{i + 1}</span>
                       <span className="min-w-0 flex-1"><span className="block truncate font-bold">{r.station.city}</span><span className="block truncate text-xs text-muted">{r.station.address}</span>
                         <span className="mt-1 flex flex-wrap gap-1"><OpenBadge s={r.station} /><PriceAge iso={r.updatedAt} /></span></span>
                       <span className="text-right"><span className="num block text-xl font-extrabold">{fmtPriceShort(r.price)}</span><span className="num block text-xs text-muted">{fmtKm(r.distanceKm)}</span></span>
@@ -148,7 +148,7 @@ export default function DriverPage() {
             </section>)}
           {outOfStock.length > 0 && (
             <section className="rounded-xl border border-danger/40 bg-danger-bg p-3">
-              <button className="flex min-h-11 w-full items-center gap-2 text-left font-extrabold text-danger" aria-expanded={showOut} onClick={() => setShowOut(!showOut)}><Ban className="size-5" aria-hidden />{outOfStock.length} station(s) en rupture de {fuelLabel(fuel)} dans ce rayon (non classées)</button>
+              <button className="flex min-h-12 w-full items-center gap-2 text-left font-extrabold text-danger" aria-expanded={showOut} onClick={() => setShowOut(!showOut)}><Ban className="size-5" aria-hidden />{outOfStock.length} station(s) en rupture de {fuelLabel(fuel)} dans ce rayon (non classées)</button>
               {showOut && <ul className="mt-2 space-y-1 text-sm">{outOfStock.slice(0, 40).map((x) => <li key={x.s.id}><button className="underline" onClick={() => setSelected(x.s.id)}>{x.s.city} — {x.s.address}</button> · <span className="num">{fmtKm(x.d)}</span></li>)}</ul>}
             </section>)}
           <p className="flex items-center gap-1 text-xs text-muted"><Moon className="size-3" aria-hidden />« Automate 24h/24 » : pompe payable par carte en continu (donnée déclarée par la station), pas nécessairement ouverte avec personnel.</p>

@@ -17,7 +17,7 @@ export default function ValidationPage() {
   const { user } = useAuth()
   const toast = useToast()
   const [, force] = useState(0)
-  useEffect(() => { const f = () => force((n) => n + 1); window.addEventListener('routalis:proposals', f); return () => window.removeEventListener('routalis:proposals', f) }, [])
+  useEffect(() => { const f = () => force((n) => n + 1); window.addEventListener('carbulis:proposals', f); return () => window.removeEventListener('carbulis:proposals', f) }, [])
   const [filter, setFilter] = useState<ProposalStatus | 'all'>('pending')
   const [mode, setMode] = useState<Mode>(null)
   const [note, setNote] = useState('')
@@ -51,13 +51,13 @@ export default function ValidationPage() {
 
       <div role="tablist" aria-label="Filtrer par statut" className="flex flex-wrap gap-2">
         {([['pending', 'En attente'], ['validated', 'Validées'], ['refused', 'Refusées'], ['modified', 'Modifiées'], ['all', 'Toutes']] as const).map(([k, l]) => (
-          <button key={k} role="tab" aria-selected={filter === k} onClick={() => setFilter(k)} className={`min-h-11 rounded-lg border px-4 text-sm font-bold ${filter === k ? 'border-petrol bg-petrol text-white' : 'border-line bg-white'}`}>{l}{k !== 'all' && <span className="num ml-1">({count(k)})</span>}</button>))}
+          <button key={k} role="tab" aria-selected={filter === k} onClick={() => setFilter(k)} className={`min-h-12 rounded-full border-2 px-5 text-base font-bold ${filter === k ? 'border-brand bg-brand text-on-brand' : 'border-edge bg-transparent'}`}>{l}{k !== 'all' && <span className="num ml-1">({count(k)})</span>}</button>))}
       </div>
 
       <ul className="space-y-3">
         {list.length === 0 && <li className="text-sm text-muted">Aucune proposition dans cette catégorie.</li>}
         {list.map((p) => (
-          <li key={p.id} className="rounded-xl border border-line bg-white p-4">
+          <li key={p.id} className="rounded-xl border border-line bg-card p-4">
             <div className="flex flex-wrap items-center gap-2">
               <Badge tone="dark">{p.type}</Badge><Badge tone={tone(p.status)}>{STATUS_LABEL[p.status]}</Badge><Badge tone={ptone(p.priority)}>Priorité {PRIORITY_LABEL[p.priority].toLowerCase()}</Badge>
               {p.origin === 'demo' ? <SourceTag kind="demo" /> : <Badge tone="info">Proposée par l'agent</Badge>}

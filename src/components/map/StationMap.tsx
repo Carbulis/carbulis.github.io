@@ -35,8 +35,8 @@ export default function StationMap({ items, origin, radiusKm, selectedId, bestId
     if (!m || !r) return
     r.clearLayers()
     if (origin) {
-      L.circle([origin.lat, origin.lon], { radius: radiusKm * 1000, color: '#0b5a3c', weight: 2, fillOpacity: 0.05, interactive: false }).addTo(r)
-      L.circleMarker([origin.lat, origin.lon], { radius: 7, color: '#fff', weight: 3, fillColor: '#1d4ed8', fillOpacity: 1, interactive: false }).addTo(r)
+      L.circle([origin.lat, origin.lon], { radius: radiusKm * 1000, color: '#35e08a', weight: 2, dashArray: '6 6', fillOpacity: 0.04, interactive: false }).addTo(r)
+      L.circleMarker([origin.lat, origin.lon], { radius: 7, color: '#0b0f0d', weight: 3, fillColor: '#f4f7f5', fillOpacity: 1, interactive: false }).addTo(r)
       m.fitBounds(L.latLng(origin.lat, origin.lon).toBounds(radiusKm * 2000), { padding: [8, 8] })
     }
   }, [origin?.lat, origin?.lon, radiusKm]) // eslint-disable-line react-hooks/exhaustive-deps

@@ -3,7 +3,7 @@
  * Aucune IA n'est connectée : les réponses sont produites par des règles déterministes à partir des
  * données officielles chargées dans l'application (ou de données clients fictives, signalées comme telles).
  *
- * Brancher un vrai modèle : implémenter `AgentService` avec un appel à un backend Routalis
+ * Brancher un vrai modèle : implémenter `AgentService` avec un appel à un backend Carbulis
  * (POST /api/agent { messages, context }) qui détient la clé du fournisseur d'IA. Aucune clé dans le frontend.
  * Le contrat de réponse (AgentReply) et la règle « proposition = validation humaine » restent identiques.
  */
@@ -72,7 +72,7 @@ export const demoAgent: AgentService = {
         paragraphs: ["Écart entre le prix moyen régional et la moyenne des 20 stations les moins chères de la région, appliqué à la flotte de référence."],
         indicators: rows.map((r) => ({ label: r.region, value: `${fmtEur(r.saving)}/mois`, tone: 'gain' as const })),
         recommendation: `Proposer en priorité un plan d'approvisionnement aux clients de ${rows[0].region}. Économies théoriques : rien n'est garanti.`,
-        sources: [OFFICIAL, { kind: 'computed', label: 'Simulation Routalis (volume × écart de prix)' }],
+        sources: [OFFICIAL, { kind: 'computed', label: 'Simulation Carbulis (volume × écart de prix)' }],
         limits: 'Suppose que tout le volume puisse être acheté dans les stations les moins chères.',
       }
     }
@@ -108,7 +108,7 @@ export const demoAgent: AgentService = {
         paragraphs: [`Tendance prévue sur 7 jours : ${fc.trend === 'up' ? 'hausse' : fc.trend === 'down' ? 'baisse' : 'stable'} (${fmtCents(d)}), confiance ${fc.confidence === 'high' ? 'élevée' : fc.confidence === 'medium' ? 'moyenne' : 'faible'}.`],
         indicators: [{ label: 'Prix dans 7 jours (prévu)', value: fmtPrice(fc.points[6].value), tone: 'warn' }, { label: 'Jours fiables utilisés', value: String(fc.usedPoints) }],
         recommendation: fc.confidence === 'low' ? 'Confiance faible : ne pas changer le calendrier de remplissage sur cette base.' : fc.trend === 'up' ? 'Faire le plein en début de période.' : fc.trend === 'down' ? 'Retarder les pleins non urgents.' : 'Pas de timing particulier ; choisir la station la moins chère.',
-        sources: [{ kind: 'official', label: 'Flux quotidien (relevés par date)' }, { kind: 'forecast', label: 'Prévision Routalis 7 jours (non officielle)' }],
+        sources: [{ kind: 'official', label: 'Flux quotidien (relevés par date)' }, { kind: 'forecast', label: 'Prévision Carbulis 7 jours (non officielle)' }],
         limits: 'Estimation statistique ; ne tient pas compte du cours du pétrole.',
       }
     }
@@ -129,7 +129,7 @@ export const demoAgent: AgentService = {
           description: `Orienter les tournées de ${c.name} vers les stations les moins chères de ${c.region} (${fuelLabel(c.fuel)}).`,
           justification: `Prix payé ${fmtPrice(c.avgPaid)} (fictif) vs moyenne des 20 stations les moins chères ${fmtPrice(low)} (officiel, ${fetchedAt.toLocaleString('fr-FR')}). Économie théorique, non garantie.`,
           dataUsed: ['Prix instantanés officiels', 'Flotte et prix payés du client (démo)'] },
-        sources: [OFFICIAL, { kind: 'demo', label: 'Flotte et prix payés (fictifs)' }, { kind: 'computed', label: 'Simulation Routalis' }],
+        sources: [OFFICIAL, { kind: 'demo', label: 'Flotte et prix payés (fictifs)' }, { kind: 'computed', label: 'Simulation Carbulis' }],
         limits: 'Proposition en attente : aucune action n’est envoyée au client sans validation humaine.',
       }
     }

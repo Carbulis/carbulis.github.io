@@ -76,7 +76,7 @@ export function loadStations(force = false, signal?: AbortSignal): Promise<Stati
 }
 
 /* ---- Relevés locaux : une moyenne nationale par heure max, conservée sur cet appareil ---- */
-const LS_KEY = 'routalis.snapshots.v1'
+const LS_KEY = 'carbulis.snapshots.v1'
 export interface LocalPoint { t: string; avg: Partial<Record<FuelKey, number>> }
 
 export function readLocalSnapshots(): LocalPoint[] {

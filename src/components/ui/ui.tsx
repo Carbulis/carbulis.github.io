@@ -4,13 +4,13 @@ import { AlertTriangle, CircleAlert, Info, X } from 'lucide-react'
 type BtnVariant = 'primary' | 'secondary' | 'danger' | 'ghost'
 export function Button({ variant = 'primary', size = 'md', className = '', ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: BtnVariant; size?: 'md' | 'lg' }) {
   const v = {
-    primary: 'bg-brand text-white hover:bg-brand-700 border-brand',
-    secondary: 'bg-white text-ink border-line hover:bg-surface',
-    danger: 'bg-danger text-white border-danger hover:opacity-90',
-    ghost: 'bg-transparent border-transparent text-ink hover:bg-surface',
+    primary: 'bg-brand text-on-brand hover:bg-brand-700 border-brand',
+    secondary: 'bg-transparent text-ink border-ink hover:bg-card',
+    danger: 'bg-danger text-on-brand border-danger hover:opacity-90',
+    ghost: 'bg-transparent border-transparent text-ink hover:bg-card',
   }[variant]
-  const s = size === 'lg' ? 'min-h-14 px-5 text-base' : 'min-h-11 px-4 text-sm'
-  return <button {...p} className={`inline-flex items-center justify-center gap-2 rounded-lg border font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${v} ${s} ${className}`} />
+  const s = size === 'lg' ? 'min-h-14 px-5 text-base' : 'min-h-12 px-5 text-base'
+  return <button {...p} className={`inline-flex items-center justify-center gap-2 rounded-full border-2 font-extrabold transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${v} ${s} ${className}`} />
 }
 
 export function Field({ label, hint, children, className = '' }: { label: string; hint?: string; children: (id: string) => ReactNode; className?: string }) {
@@ -23,13 +23,13 @@ export function Field({ label, hint, children, className = '' }: { label: string
     </div>
   )
 }
-const inputCls = 'w-full min-h-11 rounded-lg border border-line bg-white px-3 text-base md:text-sm text-ink placeholder:text-muted'
+const inputCls = 'w-full min-h-12 rounded-xl border-2 border-edge bg-card px-3 text-base md:text-sm text-ink placeholder:text-muted'
 export const Input = (p: InputHTMLAttributes<HTMLInputElement>) => <input {...p} className={`${inputCls} ${p.className ?? ''}`} />
 export const Select = (p: SelectHTMLAttributes<HTMLSelectElement>) => <select {...p} className={`${inputCls} ${p.className ?? ''}`} />
 
 type BadgeTone = 'neutral' | 'gain' | 'warn' | 'danger' | 'info' | 'dark'
 export function Badge({ tone = 'neutral', icon, children }: { tone?: BadgeTone; icon?: ReactNode; children: ReactNode }) {
-  const t = { neutral: 'bg-surface text-ink', gain: 'bg-gain-bg text-gain', warn: 'bg-warn-bg text-warn', danger: 'bg-danger-bg text-danger', info: 'bg-info-bg text-petrol', dark: 'bg-petrol text-white' }[tone]
+  const t = { neutral: 'bg-surface text-ink', gain: 'bg-gain-bg text-gain', warn: 'bg-warn-bg text-warn', danger: 'bg-danger-bg text-danger', info: 'bg-info-bg text-ink', dark: 'bg-petrol text-ink' }[tone]
   return <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-bold ${t}`}>{icon}{children}</span>
 }
 
@@ -38,7 +38,7 @@ export type SourceKind = 'official' | 'computed' | 'forecast' | 'demo'
 export function SourceTag({ kind }: { kind: SourceKind }) {
   const m = {
     official: ['Source officielle', 'bg-gain-bg text-gain'],
-    computed: ['Calcul Routalis', 'bg-info-bg text-petrol'],
+    computed: ['Calcul Carbulis', 'bg-info-bg text-ink'],
     forecast: ['Prévision (non officielle)', 'bg-warn-bg text-warn'],
     demo: ['Données de démonstration', 'bg-surface text-ink border border-dashed border-muted'],
   }[kind]
@@ -49,7 +49,7 @@ export function Notice({ tone = 'info', title, children, action }: { tone?: 'inf
   const t = { info: ['bg-info-bg border-petrol/30', Info], warn: ['bg-warn-bg border-warn/40', AlertTriangle], danger: ['bg-danger-bg border-danger/40', CircleAlert], gain: ['bg-gain-bg border-gain/40', Info] }[tone] as [string, typeof Info]
   const I = t[1]
   return (
-    <div role={tone === 'danger' ? 'alert' : 'note'} className={`flex gap-3 rounded-lg border p-3 text-sm ${t[0]}`}>
+    <div role={tone === 'danger' ? 'alert' : 'note'} className={`flex gap-3 rounded-xl border p-3 text-sm ${t[0]}`}>
       <I className="mt-0.5 size-5 shrink-0" aria-hidden />
       <div className="flex-1">{title && <p className="font-bold">{title}</p>}{children && <div className={title ? 'mt-0.5' : ''}>{children}</div>}</div>
       {action}
@@ -59,7 +59,7 @@ export function Notice({ tone = 'info', title, children, action }: { tone?: 'inf
 
 export function Panel({ title, source, actions, children, className = '' }: { title?: string; source?: SourceKind; actions?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-xl border border-line bg-white ${className}`}>
+    <section className={`rounded-2xl border border-line bg-surface ${className}`}>
       {(title || actions) && (
         <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
           <div className="flex flex-wrap items-center gap-2">{title && <h2 className="text-base font-extrabold">{title}</h2>}{source && <SourceTag kind={source} />}</div>
@@ -94,7 +94,7 @@ export function Modal({ open, onClose, title, children, footer }: { open: boolea
   }, [open])
   return (
     <dialog ref={ref} onClose={onClose} onClick={(e) => { if (e.target === ref.current) onClose() }} aria-labelledby={id}
-      className="m-auto w-[min(40rem,calc(100vw-1.5rem))] max-h-[90vh] rounded-xl border border-line bg-white p-0 text-ink backdrop:bg-black/50">
+      className="m-auto w-[min(40rem,calc(100vw-1.5rem))] max-h-[90vh] rounded-xl border border-line bg-card p-0 text-ink backdrop:bg-black/50">
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
         <h2 id={id} className="text-lg font-extrabold">{title}</h2>
         <button className="rounded p-2 hover:bg-surface" onClick={onClose} aria-label="Fermer la fenêtre"><X className="size-5" /></button>
@@ -134,7 +134,7 @@ export function ResponsiveTable<T>({ rows, columns, rowKey, caption }: {
       </table>
       <ul className="space-y-2 md:hidden" aria-label={caption}>
         {rows.map((r) => (
-          <li key={rowKey(r)} className="rounded-lg border border-line p-3 text-sm">
+          <li key={rowKey(r)} className="rounded-xl border border-line p-3 text-sm">
             {columns.map((c) => c.primary
               ? <p key={c.header} className="mb-1 text-base font-extrabold">{c.cell(r)}</p>
               : <div key={c.header} className="flex justify-between gap-3 py-0.5"><span className="text-muted">{c.header}</span><span className="num text-right font-semibold">{c.cell(r)}</span></div>)}

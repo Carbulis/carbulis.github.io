@@ -21,7 +21,7 @@ export default function ReportView({ r }: { r: Report }) {
           <div><dt className="text-muted">Dépense mensuelle (démo)</dt><dd className="num text-lg font-extrabold">{fmtEur(r.metrics.monthlySpend)}</dd></div>
           <div><dt className="text-muted">Économie potentielle (théorique)</dt><dd className="num text-lg font-extrabold text-gain">{fmtEur(r.metrics.potentialSaving)} / mois</dd></div>
         </dl>
-        <p className="mt-1 text-sm">Évolution des prix : tendance <b>{r.metrics.trend}</b> (prévision Routalis, non officielle).</p>
+        <p className="mt-1 text-sm">Évolution des prix : tendance <b>{r.metrics.trend}</b> (prévision Carbulis, non officielle).</p>
       </section>
       <section><h3 className="font-extrabold">Anomalies régionales</h3>{r.anomalies.length ? <ul className="list-disc pl-5 text-sm">{r.anomalies.map((a) => <li key={a}>{a}</li>)}</ul> : <p className="text-sm text-muted">Aucune anomalie détectée.</p>}</section>
       <section><h3 className="font-extrabold">Recommandations</h3><ul className="list-disc pl-5 text-sm">{r.recommendations.map((a) => <li key={a}>{a}</li>)}</ul></section>

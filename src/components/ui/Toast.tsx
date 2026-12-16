@@ -21,7 +21,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {items.map((t) => {
           const I = Icon[t.kind]
           return (
-            <div key={t.id} className="flex items-start gap-3 rounded-lg border border-line bg-white p-3 shadow-md">
+            <div key={t.id} className="flex items-start gap-3 rounded-lg border border-line bg-card p-3 shadow-md">
               <I className={`mt-0.5 size-5 shrink-0 ${t.kind === 'warn' ? 'text-warn' : 'text-brand'}`} aria-hidden />
               <p className="flex-1 text-sm">{t.text}</p>
               <button className="p-1 -m-1 text-muted" aria-label="Fermer la notification" onClick={() => setItems((l) => l.filter((x) => x.id !== t.id))}><X className="size-4" /></button>

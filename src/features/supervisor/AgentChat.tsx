@@ -17,7 +17,7 @@ export default function AgentChat() {
   const { snapshot } = useStations()
   const { user } = useAuth()
   const toast = useToast()
-  const [convs, setConvs] = useLocalState<Conv[]>('routalis.agent.convs.v1', [newConv()])
+  const [convs, setConvs] = useLocalState<Conv[]>('carbulis.agent.convs.v1', [newConv()])
   const [activeId, setActiveId] = useState(convs[0].id)
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
@@ -57,21 +57,21 @@ export default function AgentChat() {
         <aside aria-label="Historique des conversations" className="space-y-2">
           <Button variant="secondary" className="w-full" onClick={() => { const c = newConv(); setConvs((cs) => [c, ...cs]); setActiveId(c.id) }}><MessageSquarePlus className="size-4" aria-hidden />Nouvelle</Button>
           <ul className="max-h-40 space-y-1 overflow-y-auto md:max-h-[60vh]">{convs.map((c) => (
-            <li key={c.id}><button onClick={() => setActiveId(c.id)} aria-current={c.id === conv.id} className={`min-h-11 w-full truncate rounded-lg px-3 text-left text-sm font-bold ${c.id === conv.id ? 'bg-petrol text-white' : 'bg-white border border-line'}`}>{c.title}</button></li>))}</ul>
+            <li key={c.id}><button onClick={() => setActiveId(c.id)} aria-current={c.id === conv.id} className={`min-h-12 w-full truncate rounded-lg px-3 text-left text-sm font-bold ${c.id === conv.id ? 'bg-brand text-on-brand' : 'bg-card border border-line'}`}>{c.title}</button></li>))}</ul>
         </aside>
 
-        <section aria-label="Conversation" className="flex min-h-[28rem] min-w-0 flex-col rounded-xl border border-line bg-white">
+        <section aria-label="Conversation" className="flex min-h-[28rem] min-w-0 flex-col rounded-xl border border-line bg-card">
           <div className="flex-1 space-y-4 overflow-y-auto p-4" aria-live="polite">
             {conv.msgs.length === 0 && <p className="text-sm text-muted">Choisissez une suggestion ou écrivez votre question.</p>}
             {conv.msgs.map((m) => m.role === 'user'
-              ? <div key={m.id} className="flex justify-end gap-2"><p className="max-w-[85%] rounded-xl bg-petrol px-3 py-2 text-sm text-white"><span className="sr-only">Vous : </span>{m.text}</p><UserIcon className="mt-2 size-5 shrink-0 text-muted" aria-hidden /></div>
+              ? <div key={m.id} className="flex justify-end gap-2"><p className="max-w-[85%] rounded-2xl bg-card border border-edge px-3 py-2 text-base text-ink"><span className="sr-only">Vous : </span>{m.text}</p><UserIcon className="mt-2 size-5 shrink-0 text-muted" aria-hidden /></div>
               : <div key={m.id} className="flex gap-2"><Bot className="mt-1 size-5 shrink-0 text-brand" aria-hidden />
                 <div className="max-w-[92%] space-y-2 rounded-xl border border-line bg-paper p-3 text-sm">
                   <p className="sr-only">Réponse de l'agent :</p>
                   {m.text ? <p>{m.text}</p> : m.reply && (<>
                     <h3 className="text-base font-extrabold">{m.reply.title}</h3>
                     {m.reply.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-                    {m.reply.indicators.length > 0 && <dl className="grid gap-2 sm:grid-cols-2">{m.reply.indicators.map((i) => <div key={i.label} className="rounded-lg bg-white p-2"><dt className="text-xs text-muted">{i.label}</dt><dd className={`num font-extrabold ${i.tone === 'gain' ? 'text-gain' : i.tone === 'warn' ? 'text-warn' : i.tone === 'danger' ? 'text-danger' : ''}`}>{i.value}</dd></div>)}</dl>}
+                    {m.reply.indicators.length > 0 && <dl className="grid gap-2 sm:grid-cols-2">{m.reply.indicators.map((i) => <div key={i.label} className="rounded-lg bg-card p-2"><dt className="text-xs text-muted">{i.label}</dt><dd className={`num font-extrabold ${i.tone === 'gain' ? 'text-gain' : i.tone === 'warn' ? 'text-warn' : i.tone === 'danger' ? 'text-danger' : ''}`}>{i.value}</dd></div>)}</dl>}
                     {m.reply.recommendation && <p className="rounded-lg bg-gain-bg p-2"><b>Recommandation : </b>{m.reply.recommendation}</p>}
                     {m.reply.limits && <p className="text-xs text-muted"><b>Limites : </b>{m.reply.limits}</p>}
                     {m.reply.sources.length > 0 && <p className="flex flex-wrap items-center gap-1 text-xs"><b>Sources :</b>{m.reply.sources.map((s) => <span key={s.label} className="inline-flex items-center gap-1"><SourceTag kind={s.kind} />{s.label}</span>)}</p>}
@@ -84,7 +84,7 @@ export default function AgentChat() {
           </div>
           <div className="border-t border-line p-3">
             <div className="-mx-1 mb-2 flex gap-2 overflow-x-auto px-1 pb-1" aria-label="Questions suggérées" role="group">
-              {SUGGESTIONS.map((s) => <button key={s} onClick={() => void ask(s)} disabled={busy} className="min-h-11 shrink-0 rounded-full border border-line bg-white px-3 text-xs font-bold hover:bg-surface disabled:opacity-50">{s}</button>)}
+              {SUGGESTIONS.map((s) => <button key={s} onClick={() => void ask(s)} disabled={busy} className="min-h-12 shrink-0 rounded-full border-2 border-edge px-4 text-sm font-semibold hover:bg-card disabled:opacity-50">{s}</button>)}
             </div>
             <form onSubmit={submit} className="flex gap-2">
               <label htmlFor="q" className="sr-only">Votre question</label>

@@ -16,12 +16,12 @@ export interface AuthService {
 
 interface Account extends User { password: string }
 export const DEMO_ACCOUNTS: Account[] = [
-  { id: 'u-driver', email: 'conducteur@routalis.demo', password: 'Conducteur-demo1', name: 'Karim Benali', role: 'driver', company: 'Lemaire Transports (démo)' },
-  { id: 'u-manager', email: 'flotte@routalis.demo', password: 'Flotte-demo1', name: 'Sophie Marchand', role: 'manager', company: 'Lemaire Transports (démo)' },
-  { id: 'u-sup', email: 'clientele@routalis.demo', password: 'Clientele-demo1', name: 'Julien Roche', role: 'supervisor', company: 'Routalis' },
+  { id: 'u-driver', email: 'conducteur@carbulis.demo', password: 'Conducteur-demo1', name: 'Karim Benali', role: 'driver', company: 'Lemaire Transports (démo)' },
+  { id: 'u-manager', email: 'flotte@carbulis.demo', password: 'Flotte-demo1', name: 'Sophie Marchand', role: 'manager', company: 'Lemaire Transports (démo)' },
+  { id: 'u-sup', email: 'clientele@carbulis.demo', password: 'Clientele-demo1', name: 'Julien Roche', role: 'supervisor', company: 'Carbulis' },
 ]
 
-const KEY = 'routalis.session.v1'
+const KEY = 'carbulis.session.v1'
 export const demoAuthService: AuthService = {
   async login(email, password) {
     await new Promise((r) => setTimeout(r, 250))

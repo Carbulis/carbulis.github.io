@@ -10,13 +10,13 @@ import { forecast7, MIN_N_PER_DAY, MIN_POINTS } from '../../services/forecasts/f
 import { nationalStats } from '../../utils/ranking'
 import { fmtCents, fmtDate, fmtPrice, fmtPriceShort } from '../../utils/format'
 import { Badge, Field, Notice, PageTitle, Panel, Select, Stat } from '../../components/ui/ui'
-import { AXIS, ChartFrame } from '../../components/ui/ChartFrame'
+import { AXIS, ChartFrame, TOOLTIP } from '../../components/ui/ChartFrame'
 
 const CONF = { high: ['gain', 'Élevée'], medium: ['warn', 'Moyenne'], low: ['danger', 'Faible'] } as const
 
 export default function Forecast() {
   const { snapshot } = useStations()
-  const [fuel, setFuel] = useLocalState<FuelKey>('routalis.fc.fuel', 'gazole')
+  const [fuel, setFuel] = useLocalState<FuelKey>('carbulis.fc.fuel', 'gazole')
   const series = useAsync(() => fetchUpdateSeries(fuel, 30), [fuel])
   const fc = useMemo(() => (series.data ? forecast7(series.data) : null), [series.data])
   const now = useMemo(() => (snapshot ? nationalStats(snapshot.stations, fuel) : null), [snapshot, fuel])
@@ -37,8 +37,8 @@ export default function Forecast() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-4">
-      <PageTitle title="Prévision à 7 jours" sub="Estimation Routalis de l'évolution du prix moyen, calculée à partir des relevés officiels récents." />
-      <Notice tone="warn" title="Prévision Routalis — pas une donnée officielle">Une prévision est une estimation fondée sur la tendance passée ; elle ne tient compte ni du cours du pétrole ni d'événements externes. Ne pas la présenter comme un prix garanti.</Notice>
+      <PageTitle title="Prévision à 7 jours" sub="Estimation Carbulis de l'évolution du prix moyen, calculée à partir des relevés officiels récents." />
+      <Notice tone="warn" title="Prévision Carbulis — pas une donnée officielle">Une prévision est une estimation fondée sur la tendance passée ; elle ne tient compte ni du cours du pétrole ni d'événements externes. Ne pas la présenter comme un prix garanti.</Notice>
       <Panel><div className="max-w-xs"><Field label="Carburant">{(id) => <Select id={id} value={fuel} onChange={(e) => setFuel(e.target.value as FuelKey)}>{FUELS.map((f) => <option key={f.key} value={f.key}>{f.label}</option>)}</Select>}</Field></div></Panel>
 
       {series.loading && <p role="status" className="text-sm text-muted">Calcul en cours…</p>}
@@ -56,20 +56,20 @@ export default function Forecast() {
 
       {fc?.ok && (
         <ChartFrame title={`${fuelLabel(fuel)} : historique et prévision`} source="forecast"
-          howTo="Trait plein = relevés officiels. Trait orange pointillé et zone orange = prévision Routalis et son intervalle de confiance à 80 %."
+          howTo="Trait plein = relevés officiels. Trait orange pointillé et zone orange = prévision Carbulis et son intervalle de confiance à 80 %."
           summary={`Prévision : ${fmtPrice(fc.points[6].value)} dans 7 jours (${fmtCents(delta)} vs dernier relevé), tendance ${fc.trend === 'up' ? 'haussière' : fc.trend === 'down' ? 'baissière' : 'stable'}.`}
           table={{ headers: ['Date', 'Type', 'Prix €/L', 'Intervalle bas', 'Intervalle haut'], rows: [...hist.map((p) => [fmtDate(p.date), 'Relevé officiel', fmtPriceShort(p.value), '', '']), ...fc.points.map((p) => [fmtDate(p.date), 'Prévision', fmtPriceShort(p.value), fmtPriceShort(p.low), fmtPriceShort(p.high)])] }}>
           <ResponsiveContainer>
             <ComposedChart data={data} margin={{ left: 0, right: 12, top: 8 }}>
-              <CartesianGrid stroke="#e1ded3" vertical={false} />
+              <CartesianGrid stroke="#2a3530" vertical={false} />
               <XAxis dataKey="date" tickFormatter={(d) => fmtDate(String(d))} tick={AXIS} minTickGap={20} />
               <YAxis domain={['auto', 'auto']} tickFormatter={(v: number) => v.toFixed(2)} tick={AXIS} width={44} />
-              <Tooltip labelFormatter={(d) => fmtDate(String(d))} formatter={(v) => (Array.isArray(v) ? `${fmtPriceShort(v[0])} – ${fmtPriceShort(v[1])}` : fmtPrice(Number(v)))} />
+              <Tooltip {...TOOLTIP} labelFormatter={(d) => fmtDate(String(d))} formatter={(v) => (Array.isArray(v) ? `${fmtPriceShort(v[0])} – ${fmtPriceShort(v[1])}` : fmtPrice(Number(v)))} />
               <Legend />
-              <Area dataKey="band" name="Intervalle 80 %" stroke="none" fill="#a84a00" fillOpacity={0.15} />
-              <Line dataKey="hist" name="Relevés officiels" stroke="#123b3f" strokeWidth={3} dot={{ r: 3 }} />
-              <Line dataKey="fc" name="Prévision Routalis" stroke="#a84a00" strokeWidth={3} strokeDasharray="7 4" dot={{ r: 3, fill: '#fff' }} />
-              {last && <ReferenceLine x={last.date} stroke="#4b5651" strokeDasharray="2 2" label={{ value: 'Dernier relevé', fontSize: 11, fill: '#4b5651' }} />}
+              <Area dataKey="band" name="Intervalle 80 %" stroke="none" fill="#f5b83d" fillOpacity={0.15} />
+              <Line type="monotone" isAnimationActive={false} dataKey="hist" name="Relevés officiels" stroke="#f4f7f5" strokeWidth={3} dot={{ r: 3 }} />
+              <Line type="monotone" isAnimationActive={false} dataKey="fc" name="Prévision Carbulis" stroke="#f5b83d" strokeWidth={3} strokeDasharray="7 4" dot={{ r: 3, fill: '#0b0f0d' }} />
+              {last && <ReferenceLine x={last.date} stroke="#a9b5af" strokeDasharray="2 2" label={{ value: 'Dernier relevé', fontSize: 11, fill: '#a9b5af' }} />}
             </ComposedChart>
           </ResponsiveContainer>
         </ChartFrame>)}
