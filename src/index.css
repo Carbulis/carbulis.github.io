@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #0b5a3c;        /* vert profond : actions principales */
+  --color-brand-700: #084630;
+  --color-petrol: #123b3f;       /* vert pétrole : navigation */
+  --color-petrol-600: #1b5258;
+  --color-paper: #f7f5ee;        /* blanc cassé */
+  --color-surface: #edebe3;      /* gris clair */
+  --color-line: #cfccc0;
+  --color-ink: #1d2422;          /* anthracite */
+  --color-muted: #4b5651;
+  --color-warn: #a84a00;         /* orange : alertes, hausses (contraste 5.2:1 sur paper) */
+  --color-warn-bg: #fdebd3;
+  --color-danger: #b42318;       /* rouge : ruptures, anomalies */
+  --color-danger-bg: #fde4e1;
+  --color-gain: #0b5a3c;
+  --color-gain-bg: #d6f0dd;      /* vert clair : économies */
+  --color-info-bg: #e2eeee;
+}
+
+html { color-scheme: light; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 3px solid #0b5a3c; outline-offset: 2px; border-radius: 4px; }
+.on-dark :focus-visible, [data-dark] :focus-visible { outline-color: #fff; }
+.num { font-variant-numeric: tabular-nums; }
+.sr-only-focusable:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.leaflet-container { font-family: var(--font-sans); background: #e9e7de; }
+.price-pin { display: flex; align-items: center; justify-content: center; border-radius: 8px; padding: 2px 6px; font-weight: 800; font-size: 13px; line-height: 1.2; border: 2px solid #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .35); white-space: nowrap; background: #123b3f; color: #fff; }
+.price-pin.best { background: #0b5a3c; font-size: 15px; outline: 3px solid #d6f0dd; z-index: 1000 !important; }
+.price-pin.sel { background: #1d2422; outline: 3px solid #f7c948; }
+.price-pin.stale { background: #fff; color: #a84a00; border-color: #a84a00; }
+
+@media print {
+  aside, header, nav, .no-print { display: none !important; }
+  body { background: #fff; }
+  main { padding: 0 !important; }
+}
